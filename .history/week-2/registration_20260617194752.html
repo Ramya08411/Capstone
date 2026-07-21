@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Symposium Registration</title>
+    <link rel="stylesheet" href="registration.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Symposium Registration</h1>
+
+        <form>
+
+            <h2>Personal Details</h2>
+
+            <label >Full Name</label>
+            <input type="text" required>
+
+            <label>Email Address</label>
+            <input type="email" required>
+
+            <label>Phone Number</label>
+            <input type="tel">
+
+            <label>Affiliation / Organization</label>
+            <input type="text" required>
+
+            <label>Designation / Role</label>
+            <select>
+                <option>Student</option>
+                <option>Faculty</option>
+                <option>Industry Professional</option>
+            </select>
+
+            <h2>Academic / Professional Details</h2>
+
+            <label>Department / Field of Study</label>
+            <input type="text" required>
+
+            <label>Institution / University</label>
+            <input type="text" required>
+
+            <label>Country</label>
+            <input type="text" required>
+
+            <h2>Participation Type</h2>
+
+            <label>Participation Type</label>
+            <select>
+                <option>Attendee Only</option>
+                <option>Presenter</option>
+                <option>Poster Presenter</option>
+                <option>Speaker</option>
+            </select>
+
+            <label>Paper / Abstract Title</label>
+            <input type="text" required>
+
+            <label>Abstract</label>
+            <textarea rows="4"></textarea>
+
+            <h2>Event Options</h2>
+
+            <label>Days Attending</label>
+            <select>
+                <option>Day 1</option>
+                <option>Day 2</option>
+                <option>All Days</option>
+            </select>
+
+            <label>Workshop / Session</label>
+            <input type="text">
+
+            <label>Meal Preference</label>
+            <select>
+                <option>Vegetarian</option>
+                <option>Non-Vegetarian</option>
+                <option>Vegan</option>
+            </select>
+
+            <label>Accommodation Needed</label>
+            <div class="radio">
+                <input type="radio" > Yes
+                <input type="radio" > No
+            </div>
+
+            <h2>Payment Details</h2>
+
+            <label>Registration Category</label>
+            <select>
+                <option>Student</option>
+                <option>Early Bird</option>
+                <option>Standard</option>
+            </select>
+
+            <label>Payment Method</label>
+            <select>
+                <option>UPI</option>
+                <option>Card</option>
+                <option>Net Banking</option>
+            </select>
+
+            <label>Transaction ID</label>
+            <input type="text">
+
+            <h2>Agreements</h2>
+
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox">
+                    Photography Consent
+                </label>
+
+                <label>
+                    <input type="checkbox">
+                    Code of Conduct
+                </label>
+
+                <label>
+                    <input type="checkbox">
+                    Privacy Policy
+                </label>
+            </div>
+
+            <button type="submit">Register Now</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
