@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+
+  <div class="device">
+
+    <div class="device__screws">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="brand">
+      <span class="brand__dot"></span>
+      <span class="brand__name">CALCULETTE</span>
+      <span class="brand__model">MK-7</span>
+    </div>
+
+    <div class="screen" id="screen">
+      <div class="screen__history" id="history" aria-live="polite">&nbsp;</div>
+      <div class="screen__result" id="result" aria-live="polite">0</div>
+    </div>
+
+    <div class="pad">
+      <button class="key key--func" data-action="clear">AC</button>
+      <button class="key key--func" data-action="negate">+/&minus;</button>
+      <button class="key key--func" data-action="percent">%</button>
+      <button class="key key--op" data-action="op" data-op="÷">&divide;</button>
+
+      <button class="key key--num" data-action="num" data-num="7">7</button>
+      <button class="key key--num" data-action="num" data-num="8">8</button>
+      <button class="key key--num" data-action="num" data-num="9">9</button>
+      <button class="key key--op" data-action="op" data-op="×">&times;</button>
+
+      <button class="key key--num" data-action="num" data-num="4">4</button>
+      <button class="key key--num" data-action="num" data-num="5">5</button>
+      <button class="key key--num" data-action="num" data-num="6">6</button>
+      <button class="key key--op" data-action="op" data-op="−">&minus;</button>
+
+      <button class="key key--num" data-action="num" data-num="1">1</button>
+      <button class="key key--num" data-action="num" data-num="2">2</button>
+      <button class="key key--num" data-action="num" data-num="3">3</button>
+      <button class="key key--op" data-action="op" data-op="+">+</button>
+
+      <button class="key key--num key--zero" data-action="num" data-num="0">0</button>
+      <button class="key key--num" data-action="decimal">.</button>
+      <button class="key key--eq" data-action="equals">=</button>
+    </div>
+  </div>
+
+<script>
+  const resultEl = document.getElementById('result');
+  const historyEl = document.getElementById('history');
+
+  let current = '0';
+  let previous = null;
+  let operator = null;
+  let justEvaluated = false;
+
+  function updateScreen() {
+    resultEl.textContent = current;
+    historyEl.textContent = previous !== null ? `${previous} ${operator}` : '\u00A0';
+  }
+
+  function inputNumber(num) {
+    if (justEvaluated) {
+      current = num;
+      justEvaluated = false;
+    } else {
+      current = current === '0' ? num : current + num;
+    }
+    if (current.replace('-', '').length > 12) return;
+    updateScreen();
+  }
+
+  function inputDecimal() {
+    if (justEvaluated) {
+      current = '0';
+      justEvaluated = false;
+    }
+    if (!current.includes('.')) current += '.';
+    updateScreen();
+  }
+
+  function clearAll() {
+    current = '0';
+    previous = null;
+    operator = null;
+    justEvaluated = false;
+    updateScreen();
+  }
+
+  function negate() {
+    current = (parseFloat(current) * -1).toString();
+    updateScreen();
+  }
+
+  function percent() {
+    current = (parseFloat(current) / 100).toString();
+    updateScreen();
+  }
+
+  function compute(a, b, op) {
+    a = parseFloat(a);
+    b = parseFloat(b);
+    switch (op) {
+      case '+': return a + b;
+      case '−': return a - b;
+      case '×': return a * b;
+      case '÷': return b === 0 ? NaN : a / b;
+      default: return b;
+    }
+  }
+
+  function chooseOperator(op) {
+    if (operator && previous !== null && !justEvaluated) {
+      current = trimResult(compute(previous, current, operator));
+    }
+    previous = current;
+    operator = op;
+    justEvaluated = true;
+    updateScreen();
+  }
+
+  function equals() {
+    if (operator === null || previous === null) return;
+    const value = compute(previous, current, operator);
+    current = trimResult(value);
+    previous = null;
+    operator = null;
+    justEvaluated = true;
+    updateScreen();
+  }
+
+  function trimResult(value) {
+    if (Number.isNaN(value)) return 'Error';
+    let str = value.toString();
+    if (str.includes('.') && str.length > 12) {
+      str = parseFloat(value.toFixed(8)).toString();
+    }
+    return str;
+  }
+
+  document.querySelectorAll('.key').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const action = btn.dataset.action;
+      if (action === 'num') inputNumber(btn.dataset.num);
+      else if (action === 'decimal') inputDecimal();
+      else if (action === 'clear') clearAll();
+      else if (action === 'negate') negate();
+      else if (action === 'percent') percent();
+      else if (action === 'op') chooseOperator(btn.dataset.op);
+      else if (action === 'equals') equals();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key >= '0' && e.key <= '9') inputNumber(e.key);
+    else if (e.key === '.') inputDecimal();
+    else if (e.key === '+') chooseOperator('+');
+    else if (e.key === '-') chooseOperator('−');
+    else if (e.key === '*') chooseOperator('×');
+    else if (e.key === '/') { e.preventDefault(); chooseOperator('÷'); }
+    else if (e.key === 'Enter' || e.key === '=') equals();
+    else if (e.key === 'Escape') clearAll();
+    else if (e.key === 'Backspace') {
+      current = current.length > 1 ? current.slice(0, -1) : '0';
+      updateScreen();
+    }
+  });
+</script>
+</body>
+</html>

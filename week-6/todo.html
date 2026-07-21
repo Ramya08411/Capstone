@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo — Week 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="todo.css">
+</head>
+<body>
+
+  <main class="board">
+    <header class="board__header">
+      <h1>Today's list</h1>
+      <p class="board__count" id="count">0 items</p>
+    </header>
+
+    <!-- Add form: submitting adds a new todo -->
+    <form id="todo-form" class="add-row">
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="Add a task…"
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Add</button>
+    </form>
+
+    <!-- Filter buttons: switch which todos render() shows -->
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="active">Active</button>
+      <button class="filter" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- Todos get rendered here by JS -->
+    <ul id="todo-list" class="list"></ul>
+
+    <p id="empty-state" class="empty-state">Nothing here yet. Add your first task above.</p>
+  </main>
+
+<script src="todo.js"></script>
+</body>
+</html>
